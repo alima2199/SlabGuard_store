@@ -1,1 +1,448 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLABVAULT — Protect Your Collection</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #09090d;
+  --panel: #12121a;
+  --purple: #a78bfa;
+  --white: #f5f3ff;
+  --muted: #92909f;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Inter, sans-serif;
+}
+
+nav {
+  height: 76px;
+  padding: 0 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ffffff12;
+  background: #09090df2;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.logo span { color: var(--purple); }
+
+.navlinks {
+  display: flex;
+  gap: 30px;
+}
+
+.navlinks a {
+  text-decoration: none;
+  color: #aaa6b8;
+  font-size: 13px;
+}
+
+.navlinks a:hover { color: white; }
+
+.cart {
+  background: #a78bfa18;
+  border: 1px solid #a78bfa55;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 570px;
+  padding: 100px 8%;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 80% 45%, #6d28d933, transparent 45%),
+    linear-gradient(120deg, #09090d, #11101b);
+}
+
+.hero-content { max-width: 650px; }
+
+.eyebrow {
+  color: var(--purple);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(43px, 7vw, 78px);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -4px;
+}
+
+.hero h1 span { color: var(--purple); }
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 440px;
+  margin: 25px 0 35px;
+  font-size: 14px;
+}
+
+.primary {
+  display: inline-block;
+  background: var(--purple);
+  color: #100b1d;
+  padding: 16px 25px;
+  border-radius: 7px;
+  font-weight: 800;
+  font-size: 12px;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.primary:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.section {
+  padding: 85px 8%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.product {
+  background: var(--panel);
+  border: 1px solid #ffffff10;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.product:hover {
+  transform: translateY(-6px);
+  border-color: #a78bfa70;
+}
+
+.product-image {
+  height: 260px;
+  background: radial-gradient(circle, #34215b, #171322 65%, #12121a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 18px;
+  transition: .3s;
+}
+
+.product:hover img { transform: scale(1.05); }
+
+.product-info { padding: 22px; }
+
+.tag {
+  color: var(--purple);
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.product h3 {
+  font-size: 17px;
+  margin: 10px 0;
+}
+
+.product-info p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.price {
+  font-size: 19px;
+  font-weight: 800;
+  margin: 20px 0;
+}
+
+.add {
+  width: 100%;
+  padding: 13px;
+  background: #a78bfa;
+  border: none;
+  color: #100b1d;
+  border-radius: 6px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.add:hover { background: white; }
+
+.features {
+  background: #111019;
+  padding: 65px 8%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+  text-align: center;
+}
+
+.feature h3 {
+  font-size: 14px;
+  margin: 14px 0 8px;
+}
+
+.feature p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.feature-icon {
+  font-size: 26px;
+  color: var(--purple);
+}
+
+footer {
+  padding: 45px 8%;
+  border-top: 1px solid #ffffff12;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+footer strong { color: white; }
+
+.cart-message {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #a78bfa;
+  color: #100b1d;
+  padding: 15px 22px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  display: none;
+}
+
+@media(max-width: 750px) {
+  .navlinks { display: none; }
+  .hero { min-height: 480px; padding: 75px 7%; }
+  .hero h1 { letter-spacing: -2px; }
+  .products { grid-template-columns: 1fr; }
+  .product-image { height: 300px; }
+  .features { grid-template-columns: 1fr; }
+  .section { padding: 65px 7%; }
+  .section-heading { align-items: start; flex-direction: column; gap: 10px; }
+  footer { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">SLAB<span>VAULT.</span></div>
+
+  <div class="navlinks">
+    <a href="#home">HOME</a>
+    <a href="#products">SHOP</a>
+    <a href="#about">ABOUT</a>
+  </div>
+
+  <button class="cart" onclick="showCart()">
+    BAG (<span id="count">0</span>)
+  </button>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">THE COLLECTOR'S STANDARD</div>
+
+    <h1>
+      YOUR COLLECTION.<br>
+      <span>YOUR LEGACY.</span>
+    </h1>
+
+    <p>
+      Premium protection for the cards you value most.
+      Give your graded collection the presentation it deserves.
+    </p>
+
+    <a href="#products" class="primary">EXPLORE COLLECTION →</a>
+  </div>
+</section>
+
+<section class="section" id="products">
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">THE COLLECTION</div>
+      <h2>Featured products.</h2>
+    </div>
+    <p>BUILT FOR COLLECTORS.</p>
+  </div>
+
+  <div class="products">
+
+    <div class="product">
+      <div class="product-image">
+        <img src="https://placehold.co/500x400/171322/a78bfa?text=Product+Photo"
+        alt="Slab protector product placeholder">
+      </div>
+      <div class="product-info">
+        <div class="tag">ESSENTIAL SERIES</div>
+        <h3>Classic Slab Guard</h3>
+        <p>Everyday protection for your graded card collection.</p>
+        <div class="price">A$ --.--</div>
+        <button class="add" onclick="addToCart('Classic Slab Guard')">
+          ADD TO BAG
+        </button>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-image">
+        <img src="https://placehold.co/500x400/171322/a78bfa?text=Product+Photo"
+        alt="Slab protector product placeholder">
+      </div>
+      <div class="product-info">
+        <div class="tag">PREMIUM SERIES</div>
+        <h3>Premium Slab Guard</h3>
+        <p>A premium protective design for your favourite slabs.</p>
+        <div class="price">A$ --.--</div>
+        <button class="add" onclick="addToCart('Premium Slab Guard')">
+          ADD TO BAG
+        </button>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-image">
+        <img src="https://placehold.co/500x400/171322/a78bfa?text=Product+Photo"
+        alt="Slab protector product placeholder">
+      </div>
+      <div class="product-info">
+        <div class="tag">COLLECTOR SERIES</div>
+        <h3>Collector Edition</h3>
+        <p>Give your collection a distinctive display style.</p>
+        <div class="price">A$ --.--</div>
+        <button class="add" onclick="addToCart('Collector Edition')">
+          ADD TO BAG
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="features" id="about">
+
+  <div class="feature">
+    <div class="feature-icon">◇</div>
+    <h3>PROTECTION FIRST</h3>
+    <p>Accessories designed with graded card collectors in mind.</p>
+  </div>
+
+  <div class="feature">
+    <div class="feature-icon">✦</div>
+    <h3>COLLECTOR FOCUSED</h3>
+    <p>Made for people who appreciate every detail of their collection.</p>
+  </div>
+
+  <div class="feature">
+    <div class="feature-icon">⬡</div>
+    <h3>BUILT TO DISPLAY</h3>
+    <p>Protection and presentation in one place.</p>
+  </div>
+
+</section>
+
+<footer>
+  <div>
+    <strong>SLABVAULT.</strong><br><br>
+    Protect what matters.
+  </div>
+  <div>© 2026 SLABVAULT. All rights reserved.</div>
+</footer>
+
+<div class="cart-message" id="message"></div>
+
+<script>
+let cart = [];
+
+function addToCart(product) {
+  cart.push(product);
+  document.getElementById('count').textContent = cart.length;
+
+  const message = document.getElementById('message');
+  message.textContent = product + ' added to bag!';
+  message.style.display = 'block';
+
+  setTimeout(() => {
+    message.style.display = 'none';
+  }, 2200);
+}
+
+function showCart() {
+  if (cart.length === 0) {
+    alert('Your bag is currently empty.');
+    return;
+  }
+
+  alert('YOUR BAG:\n\n' + cart.join('\n') +
+        '\n\nDemo cart only. Checkout is not yet enabled.');
+}
+</script>
+
+</body>
+</html>
