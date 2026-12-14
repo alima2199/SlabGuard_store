@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,279 +10,140 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 :root {
-  --bg: #09090d;
-  --panel: #12121a;
-  --purple: #a78bfa;
-  --white: #f5f3ff;
-  --muted: #92909f;
+  --bg:#09090d;
+  --panel:#12121a;
+  --purple:#a78bfa;
+  --white:#f5f3ff;
+  --muted:#92909f;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Inter,sans-serif}
+
+nav{
+  min-height:76px;padding:15px 8%;display:flex;
+  justify-content:space-between;align-items:center;
+  border-bottom:1px solid #ffffff12;background:#09090df2;
+  position:sticky;top:0;z-index:10;
 }
 
-html { scroll-behavior: smooth; }
+.logo{font-size:23px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--purple)}
+.navlinks{display:flex;gap:25px}
+.navlinks a{text-decoration:none;color:#aaa6b8;font-size:12px;font-weight:700}
+.navlinks a:hover{color:white}
 
-body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: Inter, sans-serif;
+.cart{
+  background:#a78bfa18;border:1px solid #a78bfa55;
+  color:white;padding:11px 18px;border-radius:8px;cursor:pointer;
 }
 
-nav {
-  height: 76px;
-  padding: 0 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #ffffff12;
-  background: #09090df2;
+.hero{
+  min-height:570px;padding:100px 8%;display:flex;align-items:center;
+  background:radial-gradient(ellipse at 80% 45%,#6d28d933,transparent 45%),
+  linear-gradient(120deg,#09090d,#11101b);
 }
 
-.logo {
-  font-size: 23px;
-  font-weight: 900;
-  letter-spacing: 3px;
+.hero-content{max-width:650px}
+.eyebrow{color:var(--purple);font-size:11px;letter-spacing:3px;font-weight:800;margin-bottom:25px}
+.hero h1{font-size:clamp(43px,7vw,78px);line-height:1.05;font-weight:900;letter-spacing:-4px}
+.hero h1 span{color:var(--purple)}
+.hero p{color:var(--muted);line-height:1.8;max-width:440px;margin:25px 0 35px;font-size:14px}
+
+.primary{
+  display:inline-block;background:var(--purple);color:#100b1d;
+  padding:16px 25px;border-radius:7px;font-weight:800;
+  font-size:12px;text-decoration:none;transition:.2s;border:none;cursor:pointer;
+}
+.primary:hover{background:white;transform:translateY(-3px)}
+
+.section{padding:85px 8%}
+.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px}
+.section-heading h2{font-size:32px}
+.section-heading p{color:var(--muted);font-size:12px}
+
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.product{background:var(--panel);border:1px solid #ffffff10;border-radius:12px;overflow:hidden;transition:.25s}
+.product:hover{transform:translateY(-6px);border-color:#a78bfa70}
+
+.product-image{
+  height:260px;background:radial-gradient(circle,#34215b,#171322 65%,#12121a);
+  display:flex;align-items:center;justify-content:center;
+}
+.product-image img{width:100%;height:100%;object-fit:contain;padding:18px}
+
+.product-info{padding:22px}
+.tag{color:var(--purple);font-size:9px;letter-spacing:2px;font-weight:800}
+.product h3{font-size:17px;margin:10px 0}
+.product-info p{color:var(--muted);font-size:12px;line-height:1.6}
+.price{font-size:19px;font-weight:800;margin:20px 0}
+.add{width:100%;padding:13px;background:var(--purple);border:none;color:#100b1d;border-radius:6px;font-weight:800;cursor:pointer}
+.add:hover{background:white}
+
+.features{
+  background:#111019;padding:65px 8%;display:grid;
+  grid-template-columns:repeat(3,1fr);gap:35px;text-align:center;
+}
+.feature h3{font-size:14px;margin:14px 0 8px}
+.feature p{color:var(--muted);font-size:12px;line-height:1.7}
+.feature-icon{font-size:26px;color:var(--purple)}
+
+footer{
+  padding:45px 8%;border-top:1px solid #ffffff12;
+  display:flex;justify-content:space-between;gap:20px;
+  color:var(--muted);font-size:11px;
+}
+footer strong{color:white}
+
+.page{display:none;min-height:75vh}
+.page.active{display:block}
+.page-content{max-width:850px;margin:auto;padding:80px 8%}
+.page-content h1{font-size:clamp(35px,6vw,55px);margin-bottom:20px}
+.page-content p{color:var(--muted);line-height:1.9;margin-bottom:20px}
+
+.cart-item{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;background:var(--panel);padding:20px;border-radius:10px;margin:15px 0;
+}
+.cart-item p{margin:5px 0;font-size:12px}
+.quantity{display:flex;align-items:center;gap:12px}
+.quantity button,.remove{
+  background:#a78bfa20;border:1px solid #a78bfa55;
+  color:white;padding:7px 12px;border-radius:5px;cursor:pointer;
+}
+.remove{color:#ff9999}
+
+.total{
+  border-top:1px solid #ffffff20;margin-top:25px;padding-top:25px;
+  display:flex;justify-content:space-between;font-size:20px;font-weight:800;
 }
 
-.logo span { color: var(--purple); }
-
-.navlinks {
-  display: flex;
-  gap: 30px;
+.checkout-form{margin-top:30px;display:grid;gap:15px}
+.checkout-form input{
+  width:100%;padding:15px;background:var(--panel);
+  border:1px solid #ffffff20;border-radius:7px;color:white;font-family:inherit;
+}
+.checkout-form label{font-size:12px;color:var(--muted)}
+.cart-message{
+  position:fixed;bottom:25px;right:25px;background:var(--purple);
+  color:#100b1d;padding:15px 22px;border-radius:8px;
+  font-size:13px;font-weight:800;display:none;z-index:20;
 }
 
-.navlinks a {
-  text-decoration: none;
-  color: #aaa6b8;
-  font-size: 13px;
-}
-
-.navlinks a:hover { color: white; }
-
-.cart {
-  background: #a78bfa18;
-  border: 1px solid #a78bfa55;
-  color: white;
-  padding: 11px 18px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.hero {
-  min-height: 570px;
-  padding: 100px 8%;
-  display: flex;
-  align-items: center;
-  background:
-    radial-gradient(ellipse at 80% 45%, #6d28d933, transparent 45%),
-    linear-gradient(120deg, #09090d, #11101b);
-}
-
-.hero-content { max-width: 650px; }
-
-.eyebrow {
-  color: var(--purple);
-  font-size: 11px;
-  letter-spacing: 3px;
-  font-weight: 800;
-  margin-bottom: 25px;
-}
-
-.hero h1 {
-  font-size: clamp(43px, 7vw, 78px);
-  line-height: 1.05;
-  font-weight: 900;
-  letter-spacing: -4px;
-}
-
-.hero h1 span { color: var(--purple); }
-
-.hero p {
-  color: var(--muted);
-  line-height: 1.8;
-  max-width: 440px;
-  margin: 25px 0 35px;
-  font-size: 14px;
-}
-
-.primary {
-  display: inline-block;
-  background: var(--purple);
-  color: #100b1d;
-  padding: 16px 25px;
-  border-radius: 7px;
-  font-weight: 800;
-  font-size: 12px;
-  text-decoration: none;
-  transition: .2s;
-}
-
-.primary:hover {
-  background: white;
-  transform: translateY(-3px);
-}
-
-.section {
-  padding: 85px 8%;
-}
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  margin-bottom: 35px;
-}
-
-.section-heading h2 {
-  font-size: 32px;
-  letter-spacing: -1px;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-.product {
-  background: var(--panel);
-  border: 1px solid #ffffff10;
-  border-radius: 12px;
-  overflow: hidden;
-  transition: .25s;
-}
-
-.product:hover {
-  transform: translateY(-6px);
-  border-color: #a78bfa70;
-}
-
-.product-image {
-  height: 260px;
-  background: radial-gradient(circle, #34215b, #171322 65%, #12121a);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.product-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: 18px;
-  transition: .3s;
-}
-
-.product:hover img { transform: scale(1.05); }
-
-.product-info { padding: 22px; }
-
-.tag {
-  color: var(--purple);
-  font-size: 9px;
-  letter-spacing: 2px;
-  font-weight: 800;
-}
-
-.product h3 {
-  font-size: 17px;
-  margin: 10px 0;
-}
-
-.product-info p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.price {
-  font-size: 19px;
-  font-weight: 800;
-  margin: 20px 0;
-}
-
-.add {
-  width: 100%;
-  padding: 13px;
-  background: #a78bfa;
-  border: none;
-  color: #100b1d;
-  border-radius: 6px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.add:hover { background: white; }
-
-.features {
-  background: #111019;
-  padding: 65px 8%;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 35px;
-  text-align: center;
-}
-
-.feature h3 {
-  font-size: 14px;
-  margin: 14px 0 8px;
-}
-
-.feature p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.feature-icon {
-  font-size: 26px;
-  color: var(--purple);
-}
-
-footer {
-  padding: 45px 8%;
-  border-top: 1px solid #ffffff12;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-footer strong { color: white; }
-
-.cart-message {
-  position: fixed;
-  bottom: 25px;
-  right: 25px;
-  background: #a78bfa;
-  color: #100b1d;
-  padding: 15px 22px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 800;
-  display: none;
-}
-
-@media(max-width: 750px) {
-  .navlinks { display: none; }
-  .hero { min-height: 480px; padding: 75px 7%; }
-  .hero h1 { letter-spacing: -2px; }
-  .products { grid-template-columns: 1fr; }
-  .product-image { height: 300px; }
-  .features { grid-template-columns: 1fr; }
-  .section { padding: 65px 7%; }
-  .section-heading { align-items: start; flex-direction: column; gap: 10px; }
-  footer { flex-direction: column; }
+@media(max-width:750px){
+  nav{flex-wrap:wrap;gap:15px}
+  .navlinks{gap:15px;flex-wrap:wrap}
+  .navlinks a{font-size:10px}
+  .hero{min-height:480px;padding:75px 7%}
+  .hero h1{letter-spacing:-2px}
+  .products{grid-template-columns:1fr}
+  .product-image{height:300px}
+  .features{grid-template-columns:1fr}
+  .section{padding:65px 7%}
+  .section-heading{align-items:start;flex-direction:column;gap:10px}
+  footer{flex-direction:column}
+  .cart-item{flex-wrap:wrap}
 }
 </style>
 </head>
@@ -291,39 +151,34 @@ footer strong { color: white; }
 <body>
 
 <nav>
-  <div class="logo">SLAB<span>VAULT.</span></div>
+  <a href="#" class="logo" onclick="openPage('home');return false;" style="text-decoration:none;color:white">
+    SLAB<span>VAULT.</span>
+  </a>
 
   <div class="navlinks">
-    <a href="#home">HOME</a>
-    <a href="#products">SHOP</a>
-    <a href="#about">ABOUT</a>
+    <a href="#" onclick="openPage('home');return false;">HOME</a>
+    <a href="#" onclick="openSection('products');return false;">SHOP</a>
+    <a href="#" onclick="openPage('about');return false;">ABOUT</a>
+    <a href="#" onclick="openPage('support');return false;">SUPPORT</a>
   </div>
 
-  <button class="cart" onclick="showCart()">
+  <button class="cart" onclick="openPage('bag')">
     BAG (<span id="count">0</span>)
   </button>
 </nav>
 
+<main id="homePage" class="page active">
+
 <section class="hero" id="home">
   <div class="hero-content">
     <div class="eyebrow">THE COLLECTOR'S STANDARD</div>
-
-    <h1>
-      YOUR COLLECTION.<br>
-      <span>YOUR LEGACY.</span>
-    </h1>
-
-    <p>
-      Premium protection for the cards you value most.
-      Give your graded collection the presentation it deserves.
-    </p>
-
-    <a href="#products" class="primary">EXPLORE COLLECTION →</a>
+    <h1>YOUR COLLECTION.<br><span>YOUR LEGACY.</span></h1>
+    <p>Premium protection for the cards you value most. Give your graded collection the presentation it deserves.</p>
+    <a href="#products" class="primary" onclick="openSection('products');return false;">EXPLORE COLLECTION →</a>
   </div>
 </section>
 
 <section class="section" id="products">
-
   <div class="section-heading">
     <div>
       <div class="eyebrow">THE COLLECTION</div>
@@ -336,82 +191,123 @@ footer strong { color: white; }
 
     <div class="product">
       <div class="product-image">
-    <img src="green-guard.webp" alt="Green CGC slab guard">
-        alt="Slab protector product placeholder">
+        <img src="green-guard.webp" alt="Product placeholder">
       </div>
       <div class="product-info">
         <div class="tag">ESSENTIAL SERIES</div>
         <h3>Classic Slab Guard</h3>
         <p>Everyday protection for your graded card collection.</p>
         <div class="price">A$ --.--</div>
-        <button class="add" onclick="addToCart('Classic Slab Guard')">
-          ADD TO BAG
-        </button>
+        <button class="add" onclick="addToCart('Classic Slab Guard')">ADD TO BAG</button>
       </div>
     </div>
 
     <div class="product">
       <div class="product-image">
-<img src="green-guard.webp" alt="Green CGC slab guard">
-        alt="Slab protector product placeholder">
+        <img src="green-guard.webp" alt="Product placeholder">
       </div>
       <div class="product-info">
         <div class="tag">PREMIUM SERIES</div>
         <h3>Premium Slab Guard</h3>
         <p>A premium protective design for your favourite slabs.</p>
         <div class="price">A$ --.--</div>
-        <button class="add" onclick="addToCart('Premium Slab Guard')">
-          ADD TO BAG
-        </button>
+        <button class="add" onclick="addToCart('Premium Slab Guard')">ADD TO BAG</button>
       </div>
     </div>
 
     <div class="product">
       <div class="product-image">
-       <img src="green-guard.webp" alt="Green CGC slab guard">
-        alt="Slab protector product placeholder">
+        <img src="green-guard.webp" alt="Product placeholder">
       </div>
       <div class="product-info">
         <div class="tag">COLLECTOR SERIES</div>
         <h3>Collector Edition</h3>
         <p>Give your collection a distinctive display style.</p>
         <div class="price">A$ --.--</div>
-        <button class="add" onclick="addToCart('Collector Edition')">
-          ADD TO BAG
-        </button>
+        <button class="add" onclick="addToCart('Collector Edition')">ADD TO BAG</button>
       </div>
     </div>
 
   </div>
 </section>
 
-<section class="features" id="about">
-
+<section class="features">
   <div class="feature">
     <div class="feature-icon">◇</div>
     <h3>PROTECTION FIRST</h3>
     <p>Accessories designed with graded card collectors in mind.</p>
   </div>
-
   <div class="feature">
     <div class="feature-icon">✦</div>
     <h3>COLLECTOR FOCUSED</h3>
     <p>Made for people who appreciate every detail of their collection.</p>
   </div>
-
   <div class="feature">
     <div class="feature-icon">⬡</div>
     <h3>BUILT TO DISPLAY</h3>
     <p>Protection and presentation in one place.</p>
   </div>
+</section>
+</main>
 
+<section id="aboutPage" class="page">
+  <div class="page-content">
+    <div class="eyebrow">OUR STORY</div>
+    <h1>Made for collectors.</h1>
+    <p>SLABVAULT is built around one idea: protecting and presenting the graded cards that collectors value.</p>
+    <p>We believe every collection deserves care, attention and a presentation worth showing off.</p>
+    <a href="#" class="primary" onclick="openSection('products');return false;">EXPLORE PRODUCTS →</a>
+  </div>
+</section>
+
+<section id="supportPage" class="page">
+  <div class="page-content">
+    <div class="eyebrow">CUSTOMER SUPPORT</div>
+    <h1>How can we help?</h1>
+    <p>Have a question about a product, compatibility or an order? Get in touch with us.</p>
+    <a href="mailto:YOUR_EMAIL_HERE" class="primary">EMAIL SUPPORT →</a>
+  </div>
+</section>
+
+<section id="bagPage" class="page">
+  <div class="page-content">
+    <div class="eyebrow">YOUR COLLECTION</div>
+    <h1>Your shopping bag.</h1>
+    <div id="cartItems"></div>
+    <div id="cartSummary"></div>
+    <br>
+    <button class="primary" onclick="openPage('checkout')" id="checkoutButton">CONTINUE TO CHECKOUT →</button>
+    <br><br>
+    <button class="remove" onclick="openPage('home')">CONTINUE SHOPPING</button>
+  </div>
+</section>
+
+<section id="checkoutPage" class="page">
+  <div class="page-content">
+    <div class="eyebrow">SECURE YOUR ORDER</div>
+    <h1>Checkout.</h1>
+    <div id="checkoutSummary"></div>
+    <p style="margin-top:25px">This is currently a checkout demonstration. No payment will be collected.</p>
+
+    <form class="checkout-form" onsubmit="demoCheckout(event)">
+      <label>Full name</label>
+      <input required placeholder="Your full name">
+      <label>Email address</label>
+      <input type="email" required placeholder="Your email">
+      <label>Shipping address</label>
+      <input required placeholder="Street address">
+      <label>Suburb and postcode</label>
+      <input required placeholder="Suburb, state and postcode">
+      <button class="primary" type="submit">PLACE DEMO ORDER →</button>
+    </form>
+
+    <br>
+    <button class="remove" onclick="openPage('bag')">BACK TO BAG</button>
+  </div>
 </section>
 
 <footer>
-  <div>
-    <strong>SLABVAULT.</strong><br><br>
-    Protect what matters.
-  </div>
+  <div><strong>SLABVAULT.</strong><br><br>Protect what matters.</div>
   <div>© 2026 SLABVAULT. All rights reserved.</div>
 </footer>
 
@@ -420,28 +316,126 @@ footer strong { color: white; }
 <script>
 let cart = [];
 
-function addToCart(product) {
-  cart.push(product);
-  document.getElementById('count').textContent = cart.length;
+function addToCart(name) {
+  let item = cart.find(p => p.name === name);
+
+  if(item) {
+    item.quantity++;
+  } else {
+    cart.push({name:name,quantity:1,price:0});
+  }
+
+  updateCart();
 
   const message = document.getElementById('message');
-  message.textContent = product + ' added to bag!';
+  message.textContent = name + ' added to bag!';
   message.style.display = 'block';
 
   setTimeout(() => {
     message.style.display = 'none';
-  }, 2200);
+  },2200);
 }
 
-function showCart() {
-  if (cart.length === 0) {
-    alert('Your bag is currently empty.');
+function updateCart() {
+  let count = cart.reduce((sum,item) => sum + item.quantity,0);
+  document.getElementById('count').textContent = count;
+
+  let items = document.getElementById('cartItems');
+  let summary = document.getElementById('cartSummary');
+
+  if(cart.length === 0) {
+    items.innerHTML = '<p style="color:#92909f;margin-top:25px;">Your bag is currently empty.</p>';
+    summary.innerHTML = '';
+    document.getElementById('checkoutButton').disabled = true;
     return;
   }
 
-  alert('YOUR BAG:\n\n' + cart.join('\n') +
-        '\n\nDemo cart only. Checkout is not yet enabled.');
+  document.getElementById('checkoutButton').disabled = false;
+
+  items.innerHTML = cart.map((item,index) => `
+    <div class="cart-item">
+      <div>
+        <strong>${item.name}</strong>
+        <p>Price to be confirmed</p>
+      </div>
+      <div class="quantity">
+        <button onclick="changeQuantity(${index},-1)">−</button>
+        <span>${item.quantity}</span>
+        <button onclick="changeQuantity(${index},1)">+</button>
+        <button class="remove" onclick="removeItem(${index})">REMOVE</button>
+      </div>
+    </div>
+  `).join('');
+
+  summary.innerHTML = `
+    <div class="total">
+      <span>Subtotal</span>
+      <span>Price TBC</span>
+    </div>
+  `;
 }
+
+function changeQuantity(index,amount) {
+  cart[index].quantity += amount;
+  if(cart[index].quantity <= 0) cart.splice(index,1);
+  updateCart();
+}
+
+function removeItem(index) {
+  cart.splice(index,1);
+  updateCart();
+}
+
+function openSection(section) {
+  openPage('home');
+  setTimeout(() => {
+    document.getElementById(section).scrollIntoView({behavior:'smooth'});
+  },50);
+}
+
+function openPage(page) {
+  const pages = ['home','about','support','bag','checkout'];
+
+  pages.forEach(name => {
+    document.getElementById(name+'Page').classList.remove('active');
+  });
+
+  document.getElementById(page+'Page').classList.add('active');
+
+  if(page === 'bag') updateCart();
+  if(page === 'checkout') updateCheckout();
+
+  window.scrollTo(0,0);
+}
+
+function updateCheckout() {
+  let summary = document.getElementById('checkoutSummary');
+
+  if(cart.length === 0) {
+    summary.innerHTML = '<p>Your bag is empty.</p>';
+    return;
+  }
+
+  summary.innerHTML = cart.map(item =>
+    `<p>${item.name} × ${item.quantity} — Price TBC</p>`
+  ).join('');
+}
+
+function demoCheckout(event) {
+  event.preventDefault();
+
+  if(cart.length === 0) {
+    alert('Your bag is empty.');
+    return;
+  }
+
+  alert('Demo order submitted! No payment was taken.');
+  cart = [];
+  updateCart();
+  openPage('home');
+}
+
+updateCart();
 </script>
 
 </body>
