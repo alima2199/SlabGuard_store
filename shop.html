@@ -4,75 +4,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SLABVAULT | Shop</title>
+<title>Shop | SLABVAULT</title>
 <link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
 </head>
 <body>
 
-<nav>
-  <a href="index.html" class="logo">SLAB<span>VAULT.</span></a>
-  <div class="navlinks">
-    <a href="index.html">HOME</a>
-    <a href="shop.html" class="active">SHOP</a>
-    <a href="about.html">ABOUT</a>
-    <a href="support.html">SUPPORT</a>
-  </div>
-  <a href="bag.html" class="cart-link">BAG (<span class="cart-count">0</span>)</a>
-</nav>
+<header class="navbar">
+    <a href="index.html" class="logo">SLAB<span>VAULT</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="support.html">Support</a>
+        <a href="bag.html">Bag (<span class="cart-count">0</span>)</a>
+    </nav>
+</header>
 
-<section class="page-header">
-  <div class="eyebrow">THE COLLECTION</div>
-  <h1>Find your protection.</h1>
-  <p>Explore the SLABVAULT collection. Built for collectors who care about their cards.</p>
-</section>
+<main class="container">
+    <section class="page-header">
+        <h1>THE COLLECTION</h1>
+        <p>Protection made for collectors.</p>
+    </section>
 
-<section class="section">
-  <div class="products">
+    <section class="products">
 
-    <div class="product">
-      <div class="product-image">PRODUCT IMAGE</div>
-      <div class="product-info">
-        <div class="tag">ESSENTIAL SERIES</div>
-        <h3>Classic Slab Guard</h3>
-        <p>Everyday protection for your graded card collection.</p>
-        <div class="price">Price coming soon</div>
-        <button class="btn" data-add="classic">ADD TO BAG</button>
-      </div>
-    </div>
+        <div class="product-card">
+            <a href="product.html" style="text-decoration:none;color:inherit;">
+                <div class="product-image">
+                    PRODUCT IMAGE
+                </div>
+                <p>ESSENTIAL SERIES</p>
+                <h2>Classic Slab Guard</h2>
+                <p>Click to discover this product.</p>
+            </a>
+            <a href="product.html" class="btn">VIEW PRODUCT</a>
+        </div>
 
-    <div class="product">
-      <div class="product-image">PRODUCT IMAGE</div>
-      <div class="product-info">
-        <div class="tag">PREMIUM SERIES</div>
-        <h3>Premium Slab Guard</h3>
-        <p>Premium protection for your favourite slabs.</p>
-        <div class="price">Price coming soon</div>
-        <button class="btn" data-add="premium">ADD TO BAG</button>
-      </div>
-    </div>
+        <div class="product-card">
+            <div class="product-image">PRODUCT IMAGE</div>
+            <p>PREMIUM SERIES</p>
+            <h2>Premium Slab Guard</h2>
+            <p>Price coming soon</p>
+        </div>
 
-    <div class="product">
-      <div class="product-image">PRODUCT IMAGE</div>
-      <div class="product-info">
-        <div class="tag">COLLECTOR SERIES</div>
-        <h3>Collector Edition</h3>
-        <p>A distinctive design for your collection.</p>
-        <div class="price">Price coming soon</div>
-        <button class="btn" data-add="collector">ADD TO BAG</button>
-      </div>
-    </div>
+        <div class="product-card">
+            <div class="product-image">PRODUCT IMAGE</div>
+            <p>COLLECTOR SERIES</p>
+            <h2>Collector Edition</h2>
+            <p>Price coming soon</p>
+        </div>
 
-  </div>
-</section>
+    </section>
+</main>
 
-<footer>
-  <div><strong>SLABVAULT.</strong><br><br>Protect what matters.</div>
-  <div>© 2026 SLABVAULT. All rights reserved.</div>
-</footer>
-
-<div class="toast" id="toast"></div>
-
+<script src="script.js"></script>
 </body>
 </html>
-
