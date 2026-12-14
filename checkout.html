@@ -1,1 +1,59 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLABVAULT | Checkout</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">SLAB<span>VAULT.</span></a>
+  <div class="navlinks">
+    <a href="index.html">HOME</a>
+    <a href="shop.html">SHOP</a>
+    <a href="about.html">ABOUT</a>
+    <a href="support.html">SUPPORT</a>
+  </div>
+  <a href="bag.html" class="cart-link">BAG (<span class="cart-count">0</span>)</a>
+</nav>
+
+<section class="page-header">
+  <div class="eyebrow">ALMOST THERE</div>
+  <h1>Checkout.</h1>
+  <p>Review your selected products.</p>
+</section>
+
+<section class="content">
+  <div class="checkout-box">
+    <h2>Your order</h2>
+    <div id="checkout-items"></div>
+
+    <div class="notice">
+      This is currently a demonstration checkout.
+      Prices and real payment processing have not been configured.
+      No payment or order will be collected.
+    </div>
+
+    <button class="btn" onclick="demoCheckout()">
+      TEST CHECKOUT →
+    </button>
+
+    <br><br>
+    <a href="bag.html" class="btn btn-secondary">BACK TO BAG</a>
+  </div>
+</section>
+
+<footer>
+  <div><strong>SLABVAULT.</strong><br><br>Protect what matters.</div>
+  <div>© 2026 SLABVAULT. All rights reserved.</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+</body>
+</html>
+
