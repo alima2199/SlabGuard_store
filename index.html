@@ -11,16 +11,21 @@
 <body>
 
 <nav>
-  <a href="index.html" class="logo">SLAB<span>VAULT.</span></a>
-  <div class="navlinks">
-    <a href="index.html" class="active">HOME</a>
-    <a href="shop.html">SHOP</a>
-    <a href="about.html">ABOUT</a>
-    <a href="support.html">SUPPORT</a>
-  </div>
-  <a href="bag.html" class="cart-link">BAG (<span class="cart-count">0</span>)</a>
-</nav>
+  <a href="#" class="logo" onclick="openPage('home'); return false;" style="text-decoration:none;color:white;">
+    SLAB<span>VAULT.</span>
+  </a>
 
+  <div class="navlinks">
+    <a href="#" onclick="openPage('home'); return false;">HOME</a>
+    <a href="#" onclick="openSection('products'); return false;">SHOP</a>
+    <a href="#" onclick="openPage('about'); return false;">ABOUT</a>
+    <a href="#" onclick="openPage('support'); return false;">SUPPORT</a>
+  </div>
+
+  <button class="cart" onclick="openPage('bag')">
+    BAG (<span id="count">0</span>)
+  </button>
+</nav>
 <section class="hero">
   <div class="hero-content">
     <div class="eyebrow">THE COLLECTOR'S STANDARD</div>
