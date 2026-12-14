@@ -1,1 +1,121 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classic Slab Guard | SLABVAULT</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.product-detail {
+    max-width: 1000px;
+    margin: 70px auto;
+    padding: 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+.product-detail-image {
+    min-height: 400px;
+    background: #17151f;
+    border: 1px solid #393044;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a99bbd;
+    font-size: 14px;
+}
+.product-detail-info .series {
+    color: #a77bff;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+.product-detail-info h1 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+.product-detail-info p {
+    color: #aaa;
+    line-height: 1.8;
+}
+.product-detail-info h3 {
+    margin-top: 30px;
+}
+.product-detail-info ul {
+    color: #aaa;
+    line-height: 2;
+    padding-left: 20px;
+}
+.back-link {
+    color: #b99aff;
+    text-decoration: none;
+}
+@media(max-width:700px) {
+    .product-detail {
+        grid-template-columns: 1fr;
+        margin: 30px auto;
+    }
+    .product-detail-image {
+        min-height: 280px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">SLAB<span>VAULT</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="support.html">Support</a>
+        <a href="bag.html">Bag (<span class="cart-count">0</span>)</a>
+    </nav>
+</header>
+
+<main class="product-detail">
+
+    <div class="product-detail-image">
+        PRODUCT IMAGE
+    </div>
+
+    <div class="product-detail-info">
+        <a href="shop.html" class="back-link">← Back to Shop</a>
+
+        <p class="series">ESSENTIAL SERIES</p>
+
+        <h1>Classic Slab Guard</h1>
+
+        <p>
+            Give your graded trading cards an extra layer of protection
+            with the SLABVAULT Classic Slab Guard.
+        </p>
+
+        <h3>Product Details</h3>
+
+        <ul>
+            <li>Designed as an outer protective guard for graded slabs</li>
+            <li>Collector-focused design</li>
+            <li>Made for displaying and protecting your collection</li>
+        </ul>
+
+        <h3>Price</h3>
+        <p>Coming soon</p>
+
+        <button class="btn" data-add="classic">
+            ADD TO BAG
+        </button>
+
+    </div>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
+
